@@ -323,6 +323,9 @@ function M.open(provider, opts, styled, handlers)
   for _, key in ipairs({ "q", "<Esc>" }) do
     map(key, M.close, "Close history")
   end
+  map("<A-z>", function()
+    vim.wo[s.win].wrap = not vim.wo[s.win].wrap
+  end, "Toggle wrap")
   map("r", M.refresh, "Refresh notification contents")
   if s.detail then
     return
