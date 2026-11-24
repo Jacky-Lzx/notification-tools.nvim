@@ -5,7 +5,10 @@
     "ui",
     "format"
   ],
-  "defaults": {},
+  "defaults": {
+    "BASE_TOOLS_PATH": "{root}/../base-tools.nvim",
+    "LUA_PATH": "$BASE_TOOLS_PATH/lua/?.lua;$BASE_TOOLS_PATH/lua/?/init.lua;;"
+  },
   "cases": [
     {
       "name": "docs",
@@ -681,7 +684,15 @@
     "tests/tui.lua": "Interactive terminal acceptance; set NOTIFICATION_TOOLS_TUI_EXIT=1 and NOTIFICATION_TOOLS_TUI_RESULT for unattended use",
     "tests/reading_tui.lua": "Interactive terminal acceptance; set NOTIFICATION_TOOLS_TUI_EXIT=1 and NOTIFICATION_TOOLS_TUI_RESULT for unattended use"
   },
+  "requires": [
+    "path:$BASE_TOOLS_PATH/lua/base_tools/lifecycle.lua"
+  ],
   "fixtures": {
+    "base-tools.nvim": {
+      "repository": "Jacky-Lzx/base-tools.nvim",
+      "revision": "ff6104685be48670212238aa26e8b9bdb15e298d",
+      "path": "$BASE_TOOLS_PATH"
+    },
     "selection-tools.nvim": {
       "repository": "Jacky-Lzx/selection-tools.nvim",
       "revision": "6685844c034e1cab37de786ebbc1d0e673a87196",

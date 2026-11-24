@@ -12,9 +12,9 @@ The examples here illustrate particular workflows.
 - **A useful history.** Newest messages first, severity/source/title filters, native search and yanks, and cursor-line Markdown source reveal.
 - **Time to read.** Open a full notification and pause its remaining timeout until you close the reader.
 - **Control the noise.** Do not disturb, history-only routes, and a small synchronous filter API.
-- **A small integration surface.** No runtime dependencies. Producers own their events, jobs, and cancellation; the plugin provides the UI and handles.
+- **A small integration surface.** Producers own their events, jobs, and cancellation; the plugin provides the UI and handles.
 
-Requires **Neovim 0.10+**. Supports Unicode, multiline messages, small screens, theme changes, and repeated setup/teardown.
+Requires **Neovim 0.10+** and base-tools.nvim. Supports Unicode, multiline messages, small screens, theme changes, and repeated setup/teardown.
 
 ## Installation details
 
@@ -24,6 +24,7 @@ With [lazy.nvim](https://github.com/folke/lazy.nvim):
 {
   "Jacky-Lzx/notification-tools.nvim",
   main = "notification-tools",
+  dependencies = { "Jacky-Lzx/base-tools.nvim" },
   lazy = false,
   priority = 1100, -- Load before plugins that send notifications.
   opts = {},
@@ -34,7 +35,7 @@ With [lazy.nvim](https://github.com/folke/lazy.nvim):
 }
 ```
 
-Without a plugin manager, add this repository to `runtimepath` and call:
+Without a plugin manager, add this repository and base-tools.nvim to `runtimepath` and call:
 
 ```lua
 require("notification-tools").setup()

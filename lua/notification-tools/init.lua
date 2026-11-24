@@ -4,17 +4,17 @@ local model = require("notification-tools.state")
 local config = require("notification-tools.config")
 local state, scheduler, group, previous_notify, owned_notify
 local generation = 0
-local view_ready = false
-
 -- Entry points/state stay available at startup; presentation loads on demand.
-local function get_view()
-  local view = require("notification-tools.view")
-  if not view_ready then
+local display = require("base_tools.lifecycle").new("notification-tools.view", {
+  setup = function(view)
     view.highlights()
-    view_ready = true
-  end
-  return view
-end
+  end,
+  dispose = function(view)
+    view.close()
+    view.close_history()
+    require("notification-tools.layout").reset()
+  end,
+})
 
 local function wants_view()
   for _, notice in pairs(state.notices) do
@@ -43,8 +43,8 @@ local function render()
   model.expire(state)
   require("notification-tools.integrations").prune()
   local visible = { notices = {}, tasks = {}, bars = {} }
-  if view_ready or wants_view() then
-    visible = get_view().render(state)
+  if display:peek() or wants_view() then
+    visible = display:ensure().render(state)
   end
   return model.next_delay(state, visible)
 end
@@ -173,7 +173,7 @@ function M.attach_messages()
     return nil
   end
   return require("notification-tools.messages").attach(state.config, notify, function(records)
-    local view = get_view()
+    local view = display:ensure()
     view.history(function()
       return records
     end, {}, function(id)
@@ -196,7 +196,7 @@ function M.show_history(opts)
   local current = generation
   vim.schedule(function()
     if current == generation then
-      get_view().history(function()
+      display:ensure().history(function()
         return state.history
       end, opts, M.show_notification, reading_zindex())
     end
@@ -210,7 +210,7 @@ local function read_notification(item)
     if current ~= generation then
       return
     end
-    local view = get_view()
+    local view = display:ensure()
     view.close_history() -- resume the previous reader before pausing this one
     local active = state.notices[id]
     if active then
@@ -257,7 +257,7 @@ function M.pick_history(opts)
   local current = generation
   -- History-only records may never have initialized a popup's colors. Mark the
   -- presentation ready here too so open picker colors follow later theme changes.
-  get_view()
+  display:ensure()
   return require("notification-tools.picker").open(records, function(item)
     if item and current == generation then
       -- An evicted record remains readable from the picker's independent snapshot.
@@ -355,11 +355,7 @@ function M.teardown()
     vim.notify = previous_notify
   end
   owned_notify, previous_notify = nil, nil
-  if package.loaded["notification-tools.view"] then
-    require("notification-tools.view").close()
-    require("notification-tools.view").close_history()
-    require("notification-tools.layout").reset()
-  end
+  display:dispose(package.loaded["notification-tools.view"])
   if package.loaded["notification-tools.integrations"] then
     require("notification-tools.integrations").reset()
   end
@@ -367,7 +363,6 @@ function M.teardown()
     require("notification-tools.commands").clear()
   end
   state = nil
-  view_ready = false
 end
 
 ---Release runtime resources; subsequent explicit use starts from defaults.
@@ -389,8 +384,9 @@ function M.setup(opts)
   group = vim.api.nvim_create_augroup("NotificationTools", { clear = true })
   local theme = require("notification-tools.theme")
   local function refresh_highlights()
-    if view_ready then
-      get_view().highlights()
+    local view = display:peek()
+    if view then
+      view.highlights()
       request_render()
     end
   end

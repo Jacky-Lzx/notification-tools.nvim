@@ -14,7 +14,7 @@ Readable notifications, grouped progress and searchable history.
 
 ## Requirements
 
-Neovim **0.10+**. No runtime dependencies. Configure one owner for `vim.notify` and external message handling.
+Neovim **0.10+** and base-tools.nvim. Configure one owner for `vim.notify` and external message handling.
 
 ## Installation
 
@@ -24,6 +24,7 @@ With lazy.nvim:
 {
   "Jacky-Lzx/notification-tools.nvim",
   main = "notification-tools",
+  dependencies = { "Jacky-Lzx/base-tools.nvim" },
   opts = {},
 }
 ```
