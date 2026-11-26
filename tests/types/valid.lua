@@ -31,6 +31,7 @@ if messages then
 end
 local id = api.notify({ "message" }, "Warn", { title = "Build", timeout = 0 })
 api.notify("updated", 3, { replace = id and { id = id } or nil, markdown = false })
+api.notify("my-plugin.nvim: Updated", "info", { title = "my-plugin.nvim", body = "Updated" })
 api.notify("{ enabled = true }", "info", { filetype = "lua" })
 api.notify({ enabled = true }, "info", { filetype = "text" })
 api.notify("Info: { enabled = true }", "info", {

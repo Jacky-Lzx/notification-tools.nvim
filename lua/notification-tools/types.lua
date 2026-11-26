@@ -115,6 +115,7 @@
 ---@field replace? notification_tools.ID|notification_tools.Replace
 ---@field title? string
 ---@field source? string Defaults to title on creation; retained on replacement.
+---@field body? string Override the popup and history body for this call.
 ---@field icon? string
 ---@field details? string Secondary text, including inline Markdown.
 ---@field timeout? number Nonnegative milliseconds; 0 pins.

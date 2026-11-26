@@ -70,10 +70,23 @@ tools.dismiss(id)
 | ------------------ | --------------------------------------------------------------------- |
 | `id` / `replace`   | Update an existing record. `replace` accepts an ID or `{ id = ... }`. |
 | `title` / `source` | Display title and filterable origin; source defaults to title.        |
+| `body`             | Optional text shown in the popup and history in place of `message`.   |
 | `details` / `icon` | Optional secondary text and severity icon override.                   |
 | `timeout`          | Lifetime in milliseconds; `0` pins the notification.                  |
 | `markdown`         | Override inline Markdown for one notification.                        |
 | `filetype`         | Body format: `"lua"` for Lua highlighting, `"text"` for literal text. Tables default to `"lua"`. |
+
+When sending through `vim.notify`, use `body` to show a separate title and
+message in the popup. Neovim's default notifier displays the first argument,
+so it can still include the plugin name.
+
+```lua
+vim.notify("my-plugin.nvim: Nothing selected", vim.log.levels.WARN, {
+  title = "my-plugin.nvim",
+  source = "my-plugin.nvim",
+  body = "Nothing selected",
+})
+```
 
 Without an explicit ID, identical active notifications merge into one card, show `×N`, and restart their timeout. Matching includes source, title, body, details, severity, icon, timeout, Markdown mode, body filetype, and formatting spans. Explicit updates preserve the count until content changes. Set `notification.merge_duplicates = false` to disable merging.
 
@@ -85,7 +98,7 @@ tools.notify(result, "info", { filetype = "text" }) -- Disable table highlightin
 
 Only `"lua"` and `"text"` are supported filetypes. The body filetype takes precedence over Markdown; details still follow the `markdown` option. Each replacement infers its body format from the new message unless `filetype` is explicitly supplied. Replacing a table with a string restores normal string rendering. History/filter snapshots retain the inspected string and its `filetype`. Already-stringified command output needs an explicit `filetype = "lua"`; arbitrary strings are not guessed to be tables.
 
-For mixed reports, `spans` formats selected parts of the original body. Ranges use zero-based byte offsets with an exclusive `finish`; they must be ordered, non-overlapping, and aligned to UTF-8 character boundaries. Each span specifies either `filetype = "lua"`/`"text"` or a named `hl_group`. Unmarked text follows the notice's usual format. Ranges survive wrapping, clipping, history and picker previews; replacements must supply them again.
+For mixed reports, `spans` formats selected parts of the original body. Ranges use zero-based byte offsets into `opts.body` when provided, or the message otherwise. The `finish` offset is exclusive. Ranges must be ordered, non-overlapping, and aligned to UTF-8 character boundaries. Each span specifies either `filetype = "lua"`/`"text"` or a named `hl_group`. Unmarked text follows the notice's usual format. Ranges survive wrapping, clipping, history and picker previews; replacements must supply them again.
 
 ```lua
 local heading, value = "Runtime:\n", vim.inspect(runtime)

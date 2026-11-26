@@ -126,4 +126,43 @@ vim.wait(60, function()
 end, 10)
 h.eq(0, #h.floats())
 h.eq(original, vim.notify)
-print("core: notification, history, task lifecycle, fast events and teardown passed")
+local filtered
+tools.setup({
+  notification = {
+    filter = function(notice)
+      filtered = notice.message
+    end,
+  },
+})
+local body = "No file selected"
+local owner = "file-tools.nvim"
+local fallback = owner .. ": " .. body
+local notice_id = vim.notify(fallback, vim.log.levels.WARN, {
+  body = body,
+  title = owner,
+  source = owner,
+  timeout = 0,
+  spans = { { start = 0, finish = #body, hl_group = "WarningMsg" } },
+})
+h.eq(body, filtered)
+local record = tools.history({ source = owner })[1]
+h.eq(
+  { owner, owner, body, vim.log.levels.WARN },
+  { record.title, record.source, record.message, record.level }
+)
+h.wait(function()
+  return #h.floats() == 1
+end)
+
+local popup = table.concat(h.floats()[1].lines, "\n")
+h.eq(2, #vim.split(popup, owner, { plain = true }))
+assert(popup:find(body, 1, true) and not popup:find(fallback, 1, true), popup)
+h.eq(notice_id, tools.notify("Replacement", "warn", { replace = notice_id }))
+h.eq("Replacement", tools.history({ source = owner })[1].message)
+assert(not pcall(tools.notify, "Fallback", "warn", { body = false }))
+tools.teardown()
+h.eq(original, vim.notify)
+
+print(
+  "core: notifications, titled bodies, history, task lifecycle, fast events and teardown passed"
+)

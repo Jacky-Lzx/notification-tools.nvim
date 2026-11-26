@@ -117,6 +117,8 @@ function M.notify(state, message, level, opts, route)
     type(timeout) == "number" and timeout >= 0 and timeout < math.huge,
     "timeout must be finite and >= 0"
   )
+  assert(opts.body == nil or type(opts.body) == "string", "body must be a string")
+  message = opts.body or message
   local message_text = M.text(message)
   local message_spans = spans(message_text, opts.spans)
   -- Infer from each new value, never from an earlier replacement's format.
