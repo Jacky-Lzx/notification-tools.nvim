@@ -14,7 +14,7 @@ The examples here illustrate particular workflows.
 - **Control the noise.** Do not disturb, history-only routes, and a small synchronous filter API.
 - **A small integration surface.** Producers own their events, jobs, and cancellation; the plugin provides the UI and handles.
 
-Requires **Neovim 0.10+** and base-tools.nvim. Supports Unicode, multiline messages, small screens, theme changes, and repeated setup/teardown.
+Requires **Neovim 0.12+** and base-tools.nvim 0.1.x. Supports Unicode, multiline messages, small screens, theme changes, and repeated setup/teardown.
 
 ## Installation details
 
@@ -353,7 +353,7 @@ NOTIFICATION_TOOLS_THEME_TOOLS_ROOT=/path/to/theme-tools.nvim \
 NOTIFICATION_TOOLS_THEME_ROOT=/path/to/catppuccin python3 tests/theme_ui.py
 ```
 
-[CI](https://github.com/Jacky-Lzx/notification-tools.nvim/actions/workflows/ci.yml) runs the runtime suite, formatting checks, and LuaLS consumer contracts on **Neovim 0.10.0** and the **latest stable release** for every push and pull request. StyLua and LuaLS versions are pinned in the workflow.
+[CI](https://github.com/Jacky-Lzx/notification-tools.nvim/actions/workflows/ci.yml) runs the runtime suite, formatting checks, and LuaLS consumer contracts on **Neovim 0.12.0** and the **latest stable release** for every push and pull request. StyLua and LuaLS versions are pinned in the workflow.
 
 Optional installed-plugin checks:
 

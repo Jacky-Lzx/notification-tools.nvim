@@ -13,7 +13,7 @@ CONTENTS                                                  *notification-tools*
 ==============================================================================
 QUICK START                                    *notification-tools-quickstart*
 
-Requires Neovim 0.10+ and base-tools.nvim. Configure one owner for
+Requires Neovim 0.12+ and base-tools.nvim 0.1.x. Configure one owner for
 vim.notify and external message handling.
 
 >lua
@@ -603,8 +603,7 @@ ownership and history/task counts.
 Test workflow (tests/README.md): registered suites, filtering, required
 fixtures and retained failure evidence.
 
-Neovim 0.10 sends undo/redo feedback with an empty message kind, so it remains
-ordinary native feedback. Neovim 0.11+ supplies semantic kinds and the default
-`undo`/`redo` routes suppress those messages without matching localized text.
+The default `undo`/`redo` routes use Neovim's semantic message kinds to
+suppress undo/redo feedback without matching localized text.
 
 vim:tw=78:ts=8:noet:ft=help:norl:

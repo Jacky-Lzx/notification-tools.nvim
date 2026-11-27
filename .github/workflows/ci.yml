@@ -20,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        neovim: [v0.10.0, stable]
+        neovim: [v0.12.0, stable]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -36,7 +36,7 @@ jobs:
           tools="$RUNNER_TEMP/notification-tools"
           mkdir -p "$tools/neovim" "$tools/stylua" "$tools/luals"
           case "$NEOVIM_VERSION" in
-            v0.10.0) nvim_url="https://github.com/neovim/neovim/releases/download/v0.10.0/nvim-linux64.tar.gz" ;;
+            v0.12.0) nvim_url="https://github.com/neovim/neovim/releases/download/v0.12.0/nvim-linux-x86_64.tar.gz" ;;
             stable) nvim_url="https://github.com/neovim/neovim/releases/latest/download/nvim-linux-x86_64.tar.gz" ;;
             *) exit 1 ;;
           esac

@@ -1,3 +1,5 @@
+assert(vim.fn.has("nvim-0.12") == 1, "notification-tools.nvim requires Neovim 0.12+")
+
 ---@class notification_tools.API
 local M = {}
 local model = require("notification-tools.state")
