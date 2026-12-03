@@ -91,7 +91,7 @@ local function discard(state, id)
   return nil, nil, changed
 end
 
-function M.notify(state, message, level, opts, route)
+function M.notify(state, message, level, opts, route, native)
   opts = opts or {}
   local explicit = opts.id ~= nil or opts.replace ~= nil
   local id = opts.id or opts.replace
@@ -235,7 +235,7 @@ function M.notify(state, message, level, opts, route)
     expires = not (old and old.paused) and timeout > 0 and (now + timeout) or nil,
   }
   state.notices[id] = notice
-  M.archive(state, notice)
+  M.archive(state, notice, native)
   M.trim(state, state.notices)
   return id, filter_error
 end
@@ -371,18 +371,51 @@ function M.task_visible(task, config, now)
   return (task.finished or now) - (task.started or now) >= config.progress.display_delay
 end
 
-function M.history(state, opts)
-  return vim.deepcopy(records.filter(state.history, opts))
+function M.history_entries(state)
+  if not state.config.notification.merge_duplicates then
+    return state.history
+  end
+  local entries = {}
+  for _, item in ipairs(state.history) do
+    local previous = entries[#entries]
+    if
+      item.native_message
+      and previous
+      and previous.native_message
+      and previous.title == item.title
+      and previous.level == item.level
+      and previous.message == item.message
+      and vim.deep_equal(previous.spans, item.spans)
+    then
+      -- Keep native IDs independent so an update can still address either occurrence.
+      local latest = vim.tbl_extend("force", item, { count = previous.count + item.count })
+      entries[#entries] = latest
+    else
+      entries[#entries + 1] = item
+    end
+  end
+  return entries
 end
 
-function M.archive(state, notice)
+function M.history(state, opts, grouped)
+  local items = grouped and M.history_entries(state) or state.history
+  local snapshot = vim.deepcopy(records.filter(items, opts))
+  for _, item in ipairs(snapshot) do
+    item.native_message = nil
+  end
+  return snapshot
+end
+
+function M.archive(state, notice, native)
   for i, item in ipairs(state.history) do
     if item.id == notice.id then
       table.remove(state.history, i)
       break
     end
   end
-  state.history[#state.history + 1] = vim.deepcopy(notice)
+  local item = vim.deepcopy(notice)
+  item.native_message = native
+  state.history[#state.history + 1] = item
   while #state.history > state.config.history_size do
     table.remove(state.history, 1)
   end

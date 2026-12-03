@@ -117,7 +117,7 @@ local function show(s, args)
     source = "neovim",
     markdown = false,
     spans = spans,
-  }, route)
+  }, route, true)
 end
 
 local function drain(s)

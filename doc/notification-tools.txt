@@ -223,10 +223,14 @@ consumer.
 
 Non-interactive msg_show events become literal-text notifications with source
 neovim and a kind-specific title. emsg/echoerr/lua_error/rpc_error map to
-ERROR, wmsg to WARN and other kinds to INFO. Text chunks are concatenated
-without added spacing; native chunk colors are not rendered. Native IDs,
-replace_last and append update records; explicit IDs mean native messages do
-not auto-merge.
+ERROR, wmsg to WARN and other kinds to INFO. Text chunks retain their semantic
+highlights and are concatenated without added spacing. Native IDs, replace_last
+and append update individual records.
+
+:Notifications and :NotificationsPick group consecutive captured messages
+with matching kind, text and highlights. Each group shows ×N and the latest
+occurrence's timestamp. Selecting it opens that occurrence. history() returns
+individual records. Set notification.merge_duplicates=false to disable grouping.
 
 messages.routes maps kinds to show/history/drop; unlisted kinds use show.
 Defaults: search_count=drop, search_cmd=drop, undo=drop, redo=drop,

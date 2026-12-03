@@ -83,11 +83,12 @@ end
 ---@param level? notification_tools.Level
 ---@param opts? notification_tools.NotifyOptions
 ---@param route? notification_tools.Route
+---@param native? boolean
 ---@return notification_tools.ID? id Nil when filtered or discarded.
-local function notify(message, level, opts, route)
+local function notify(message, level, opts, route, native)
   ensure()
   local owner, current = state, generation
-  local id, filter_error, discarded = model.notify(owner, message, level, opts, route)
+  local id, filter_error, discarded = model.notify(owner, message, level, opts, route, native)
   if state ~= owner then
     return nil
   end
@@ -199,7 +200,7 @@ function M.show_history(opts)
   vim.schedule(function()
     if current == generation then
       display:ensure().history(function()
-        return state.history
+        return model.history_entries(state)
       end, opts, M.show_notification, reading_zindex())
     end
   end)
@@ -255,7 +256,8 @@ end
 ---@param opts? notification_tools.HistoryFilters
 ---@return table picker
 function M.pick_history(opts)
-  local records = M.history(opts)
+  ensure()
+  local records = model.history(state, opts, true)
   local current = generation
   -- History-only records may never have initialized a popup's colors. Mark the
   -- presentation ready here too so open picker colors follow later theme changes.

@@ -113,6 +113,21 @@ def main():
 
         keys(":echoerr 'captured-error'<CR>")
         assert any("captured-error" in r["message"] and r["level"] == 4 for r in lua("return tools.history()"))
+
+        # Repeated diagnostic jumps emit separate native records but one history row.
+        diagnostic = "No more valid diagnostics to move to"
+        lua("for _ = 1, 3 do vim.diagnostic.jump({ count = 1 }) end; vim.wait(60); tools.dismiss()")
+        records = [r for r in lua("return tools.history()") if r["message"] == diagnostic]
+        assert len(records) == len({r["id"] for r in records}) == 3, records
+        keys(":Notifications source=neovim title=echomsg<CR>")
+        lines = lua("return vim.api.nvim_buf_get_lines(0, 0, -1, false)")
+        assert lines.count(diagnostic) == 1 and "×3" in lines[0], lines
+        assert "×3" in screen(), screen()
+        keys("<CR>")
+        assert lua("return vim.b.notification_tools_detail")
+        assert diagnostic in lua("return vim.api.nvim_buf_get_lines(0, 0, -1, false)")
+        keys("q")
+
         before = lua("return #tools.history()")
         keys(":messages<CR>")
         assert lua("return vim.bo.filetype") == "notification-tools-history"
