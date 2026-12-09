@@ -13,7 +13,7 @@ CONTENTS                                                  *notification-tools*
 ==============================================================================
 QUICK START                                    *notification-tools-quickstart*
 
-Requires Neovim 0.12+ and base-tools.nvim 0.1.x. Configure one owner for
+Requires Neovim 0.12+ and base-tools.nvim 0.1.x (at least 0.1.16). Configure one owner for
 vim.notify and external message handling.
 
 >lua

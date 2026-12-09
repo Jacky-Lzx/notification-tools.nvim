@@ -14,7 +14,7 @@ The examples here illustrate particular workflows.
 - **Control the noise.** Do not disturb, history-only routes, and a small synchronous filter API.
 - **A small integration surface.** Producers own their events, jobs, and cancellation; the plugin provides the UI and handles.
 
-Requires **Neovim 0.12+** and base-tools.nvim 0.1.x. Supports Unicode, multiline messages, small screens, theme changes, and repeated setup/teardown.
+Requires **Neovim 0.12+** and base-tools.nvim 0.1.x (at least 0.1.16). Supports Unicode, multiline messages, small screens, theme changes, and repeated setup/teardown.
 
 ## Installation details
 

@@ -1,3 +1,4 @@
+local UserCommand = require("base_tools.user_command")
 local M = {}
 local owned = {}
 local function create(name, callback, opts)
@@ -39,8 +40,8 @@ function M.setup(tools)
       desc = description,
       force = true,
       nargs = "*",
-      complete = function()
-        return { "level=", "source=", "title=" }
+      complete = function(lead)
+        return UserCommand.match_candidates({ "level=", "source=", "title=" }, lead)
       end,
     }
   end
@@ -78,8 +79,8 @@ function M.setup(tools)
     nargs = "?",
     force = true,
     desc = "Toggle notification do not disturb",
-    complete = function()
-      return { "on", "off", "toggle" }
+    complete = function(lead)
+      return UserCommand.match_candidates({ "on", "off", "toggle" }, lead)
     end,
   })
   create(

@@ -14,7 +14,7 @@ Readable notifications, grouped progress and searchable history.
 
 ## Requirements
 
-Neovim **0.12+** and base-tools.nvim 0.1.x. Configure one owner for `vim.notify` and external message handling.
+Neovim **0.12+** and base-tools.nvim 0.1.x (at least 0.1.16). Configure one owner for `vim.notify` and external message handling.
 
 ## Installation
 
