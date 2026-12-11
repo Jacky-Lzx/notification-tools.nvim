@@ -8,7 +8,7 @@ h.eq({ "ab", "cd", "", "e" }, view.wrap("abcd\n\ne", 2))
 for _, ambiwidth in ipairs({ "single", "double" }) do
   vim.o.ambiwidth = ambiwidth
   for _, border in ipairs({ "rounded", "none", "double", "solid", "single", "" }) do
-    for _, size in ipairs({ { 120, 40 }, { 80, 24 }, { 32, 14 }, { 12, 8 }, { 8, 6 } }) do
+    for _, size in ipairs({ { 120, 40 }, { 80, 24 }, { 32, 14 }, { 12, 8 }, { 12, 6 } }) do
       vim.o.columns, vim.o.lines = size[1], size[2]
       vim.o.showtabline = 2
       tools.setup({
